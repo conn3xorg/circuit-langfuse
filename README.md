@@ -217,7 +217,7 @@ The circuit sees `keys.env` and keeps all three. Point `database_url` at the exi
 
 ## Requirements
 
-Requires Conn3x v0.6.9 or later and systemd on each host, with about 4 GB of memory (see [Memory](#memory)) and room for 3.6 GB of images plus your traces. All four images are built for amd64 and arm64. Each host needs to reach its package mirror, Docker Hub and `cgr.dev`, and a PostgreSQL 15 or later and a Redis 7 or later, or Valkey. `conn3x init` fetches circuit-podman from GitHub.
+Requires Conn3x v0.28.0 or later and systemd on each host, with about 4 GB of memory (see [Memory](#memory)) and room for 3.6 GB of images plus your traces. All four images are built for amd64 and arm64. Each host needs to reach its package mirror, Docker Hub and `cgr.dev`, and a PostgreSQL 15 or later and a Redis 7 or later, or Valkey. `conn3x init` fetches circuit-podman from GitHub.
 
 ## Tested on
 
