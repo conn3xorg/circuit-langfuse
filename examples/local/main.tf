@@ -40,7 +40,7 @@ locals {
 # PostgreSQL and Valkey on the same host, each listening only on localhost.
 # Valkey's default maxmemory-policy, noeviction, is the one Langfuse needs.
 module "postgres" {
-  source = "github.com/conn3xorg/circuit-postgres?ref=v0.2.0"
+  source = "github.com/conn3xorg/circuit-postgres?ref=v0.6.2"
 
   hosts                = local.host
   ssh_port             = var.port
