@@ -60,7 +60,7 @@ module "valkey" {
 }
 
 module "langfuse" {
-  source = "github.com/conn3xorg/circuit-langfuse?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-langfuse?ref=v0.1.2"
 
   depends_on = [module.postgres, module.valkey]
 
