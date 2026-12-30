@@ -199,9 +199,9 @@ The circuit sees `keys.env` and keeps all three. Point `database_url` at the exi
 | `listen_address` | string | `"127.0.0.1"` | Address the web server listens on. `"0.0.0.0"` listens on every address. |
 | `port` | number | `3000` | Port the web server listens on. |
 | `min_memory_mb` | number | `3500` | Memory, in MiB, a host needs before the circuit configures it. |
-| `langfuse_version` | string | `"4.72.0"` | Tag of `docker.io/langfuse/langfuse` and `docker.io/langfuse/langfuse-worker`. Change both digests with it. |
-| `web_image_digest` | string | `"sha256:c311fd9d..."` | Digest of the web image for `langfuse_version`. Find it on [Docker Hub](https://hub.docker.com/r/langfuse/langfuse/tags) or with `skopeo inspect docker://docker.io/langfuse/langfuse:TAG`. |
-| `worker_image_digest` | string | `"sha256:aa1724b9..."` | Digest of the worker image for `langfuse_version`. |
+| `langfuse_version` | string | `"4.107.0"` | Tag of `docker.io/langfuse/langfuse` and `docker.io/langfuse/langfuse-worker`. Change both digests with it. |
+| `web_image_digest` | string | `"sha256:81af1b06..."` | Digest of the web image for `langfuse_version`. Find it on [Docker Hub](https://hub.docker.com/r/langfuse/langfuse/tags) or with `skopeo inspect docker://docker.io/langfuse/langfuse:TAG`. |
+| `worker_image_digest` | string | `"sha256:467b96c6..."` | Digest of the worker image for `langfuse_version`. |
 | `clickhouse_version` | string | `"26.8.36.3"` | Tag of `docker.io/clickhouse/clickhouse-server`. 25.12 or later. Change `clickhouse_image_digest` with it. |
 | `clickhouse_image_digest` | string | `"sha256:d426d2f6..."` | Digest of the ClickHouse image for `clickhouse_version`. |
 | `minio_image_digest` | string | `"sha256:e234321f..."` | Digest of `cgr.dev/chainguard/minio:latest` to run. |
@@ -227,7 +227,9 @@ Rocky Linux turned up one thing worth knowing: its cloud image has Cockpit on po
 
 Fedora 45 ran in a local container from Conn3x's test images, through the same checks plus a restart of all four services. The CI workflow applies the example to Rocky Linux 10, Fedora 45, Ubuntu 24.04 and Debian 13 in containers on amd64 and runs the same checks, with a restart of all four services in place of the reboot.
 
-Upgrading from one `langfuse_version` to the next hasn't been tried yet.
+The droplet runs above used Langfuse 4.72.0. Langfuse 4.107.0 went through the same container checks on Rocky Linux 10, on arm64.
+
+One upgrade has been tried: from 4.72.0 to 4.107.0, in a Rocky Linux 10 container on arm64. The apply replaced the web and worker images and nothing else, Langfuse ran its migrations as it started, the second plan was clean, and a trace sent before the upgrade read back after it. Langfuse 4.105.0 and earlier let a project member run code on the worker through a dataset batch mapping ([GHSA-5mpv-cwg9-33cp](https://github.com/langfuse/langfuse/security/advisories/GHSA-5mpv-cwg9-33cp)), so if your hosts run one of those, upgrade them.
 
 ## License
 
